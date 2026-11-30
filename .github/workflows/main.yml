@@ -13,7 +13,6 @@ jobs:
     runs-on: ubuntu-latest
     env:
       TAG: ${{ github.ref_name }}
-      DIST_DIR: ${{ runner.temp }}/dist
 
     steps:
       # 1. Get up to date with the repo
@@ -21,7 +20,9 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Create output directory (outside the workspace)
-        run: mkdir -p "$DIST_DIR"
+        run: |
+          echo "DIST_DIR=$RUNNER_TEMP/dist" >> "$GITHUB_ENV"
+          mkdir -p "$RUNNER_TEMP/dist"
 
       # 2. Firefox build
       - name: Prepare Firefox files
