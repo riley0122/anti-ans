@@ -34,7 +34,10 @@ jobs:
       - name: Zip Firefox build
         run: |
           zip -r "$DIST_DIR/firefox-$TAG.zip" . \
-            -x ".git/*" ".github/*"
+            -x ".git/*" \
+            -x ".github/*" \
+            -x "docs/index.html" \
+            -x "README.md"
 
       # 3. Re-get all the files (discard all local changes)
       - name: Restore all files from the repo
@@ -53,7 +56,10 @@ jobs:
       - name: Zip Chrome build
         run: |
           zip -r "$DIST_DIR/chrome-$TAG.zip" . \
-            -x ".git/*" ".github/*"
+            -x ".git/*" \
+            -x ".github/*" \
+            -x "docs/index.html" \
+            -x "README.md"
 
       # 5. Store the zips as workflow artifacts too
       - name: Upload zips as workflow artifacts
