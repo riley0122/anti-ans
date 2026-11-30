@@ -73,6 +73,14 @@ h1 {
 .store b { font-size: 1.15rem; font-weight: 600; }
 .store small { color: var(--pen); font-size: 0.95rem; font-weight: 600; }
 .store:hover small { color: inherit; }
+.source {
+  display: block; margin-top: 0.75rem; text-align: center;
+  padding: 0.9rem 1.25rem; border-radius: 6px;
+  background: var(--ink); color: var(--bg); border: 1.5px solid var(--ink);
+  font-weight: 600; font-size: 1.05rem; text-decoration: none;
+}
+.source:hover { background: transparent; color: var(--ink); }
+.source:focus-visible { outline: 3px solid var(--pen); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .grade::after { animation: none; } .store { transition: none; } }
 </style>
 </head>
@@ -97,6 +105,8 @@ h1 {
       <small>Coming soon</small>
     </a>
   </div>
+
+  <a class="source" href="https://github.com/riley0122/anti-ans">View on GitHub</a>
 </main>
 </body>
 </html>
