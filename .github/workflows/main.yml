@@ -1,0 +1,74 @@
+name: Build and Release
+
+on:
+  push:
+    tags:
+      - '*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ github.ref_name }}
+      DIST_DIR: ${{ runner.temp }}/dist
+
+    steps:
+      # 1. Get up to date with the repo
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Create output directory (outside the workspace)
+        run: mkdir -p "$DIST_DIR"
+
+      # 2. Firefox build
+      - name: Prepare Firefox files
+        run: |
+          rm -f anti-ans-screen.png
+          rm -f manifest-chrome.json
+          mv manifest-firefox.json manifest.json
+
+      - name: Zip Firefox build
+        run: |
+          zip -r "$DIST_DIR/firefox-$TAG.zip" . \
+            -x ".git/*" ".github/*"
+
+      # 3. Re-get all the files (discard all local changes)
+      - name: Restore all files from the repo
+        run: |
+          git reset --hard HEAD
+          git clean -fd
+          git status
+
+      # 4. Chrome build
+      - name: Prepare Chrome files
+        run: |
+          rm -f anti-ans-screen.png
+          mv manifest-chrome.json manifest.json
+          rm -f manifest-firefox.json
+
+      - name: Zip Chrome build
+        run: |
+          zip -r "$DIST_DIR/chrome-$TAG.zip" . \
+            -x ".git/*" ".github/*"
+
+      # 5. Store the zips as workflow artifacts too
+      - name: Upload zips as workflow artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: extension-builds-${{ github.ref_name }}
+          path: ${{ runner.temp }}/dist/*.zip
+
+      # 6. Create the release for the tag and attach the zips
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "$TAG" \
+            "$DIST_DIR/firefox-$TAG.zip" \
+            "$DIST_DIR/chrome-$TAG.zip" \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "$TAG" \
+            --generate-notes
