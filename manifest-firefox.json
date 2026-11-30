@@ -1,0 +1,27 @@
+{
+  "name": "Anti ans",
+  "description": "Haalt het cijfer weg",
+  "version": "1.0",
+  "manifest_version": 3,
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "contact@riley0122.dev",
+      "strict_min_version": "109.0"
+    }
+  },
+  "action": {
+    "default_icon": "anti-ans-logo.png"
+  },
+  "icons": {
+    "48": "anti-ans-logo.png"
+  },
+  "content_scripts": [
+    {
+      "js": ["scripts/content.js"],
+      "matches": [
+        "https://ans.app/*"
+      ],
+      "run_at": "document_end"
+    }
+  ]
+}
