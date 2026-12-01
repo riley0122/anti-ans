@@ -6,10 +6,8 @@ A small browser extension that hides your grade on [ans.app](https://ans.app), s
 
 | Browser | Status |
 | --- | --- |
-| Firefox | Coming soon |
-| Chrome | Coming soon |
-
-Until the store listings are live, you can load the extension manually (see below).
+| Firefox | Awaiting review... |
+| Chrome | [Published!](https://chromewebstore.google.com/detail/Anti%20ans/eenfeaelocnlalfcdnhbgbgajicfhakf) |
 
 ## Run it locally
 
@@ -45,13 +43,10 @@ The extension runs a content script on `https://ans.app/*` once the page has loa
 
 ## Firefox and Chrome support
 
-The same `manifest.json` works in both browsers. The `browser_specific_settings.gecko` block is only used by Firefox, and Chrome ignores it. Before publishing to Firefox, replace the placeholder extension ID (`anti-ans@example.com`) with your own unique ID.
-
-## Publishing
-
-- **Firefox:** submit the extension at [addons.mozilla.org](https://addons.mozilla.org) for signing.
-- **Chrome:** upload a zip of the extension folder in the [Chrome Web Store developer dashboard](https://chrome.google.com/webstore/devconsole).
+The same `manifest.json` works in both browsers. The `browser_specific_settings.gecko` block is only used by Firefox, and Chrome ignores it.
 
 ## License
 
-Add a license of your choice here, for example MIT.
+This Source Code Form is subject to the terms of the Mozilla Public
+License, v. 2.0. If a copy of the MPL was not distributed with this
+file, You can obtain one at https://mozilla.org/MPL/2.0/.
